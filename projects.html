@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — Deyan Infratech</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="brand"><span class="brand-mark"><span>DI</span></span><span>Deyan<small>Infratech</small></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="#" class="nav-cta" data-open-modal>Enquire Now</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+  </nav>
+</header>
+
+<section class="page-hero grid-bg-dark">
+  <div class="container">
+    <span class="breadcrumb">Home / Projects</span>
+    <h1>We've created our presence across the sectors.</h1>
+    <p>From small residential jobs to large industrial builds — explore work across Residential, Commercial and Industrial categories.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="sector-grid">
+      <a class="sector-card reveal" href="#">
+        <span class="k">Sector / 01</span>
+        <h3>Residential Projects</h3>
+        <p style="color:var(--steel); font-size:14.5px; margin:0;">Homes designed and delivered from concept sketch to key-handover.</p>
+        <span class="go">Browse residential →</span>
+      </a>
+      <a class="sector-card reveal" href="#">
+        <span class="k">Sector / 02</span>
+        <h3>Commercial Projects</h3>
+        <p style="color:var(--steel); font-size:14.5px; margin:0;">Retail, office and hospitality builds engineered for footfall and function.</p>
+        <span class="go">Browse commercial →</span>
+      </a>
+      <a class="sector-card reveal" href="#">
+        <span class="k">Sector / 03</span>
+        <h3>Industrial Projects</h3>
+        <p style="color:var(--steel); font-size:14.5px; margin:0;">Steel and RCC structures built to withstand real industrial load.</p>
+        <span class="go">Browse industrial →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ACCOMPLISHMENTS ================= -->
+<section class="section-dark grid-bg-dark on-dark">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Experience To Be Trusted</span>
+      <h2>Our Accomplishments.</h2>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; border-top:1px solid rgba(255,255,255,0.14); padding-top:26px;">
+      <div class="dim-stat reveal"><span class="n">100+</span><span class="l">Project Finished</span></div>
+      <div class="dim-stat reveal"><span class="n">70+</span><span class="l">Happy Clients</span></div>
+      <div class="dim-stat reveal"><span class="n">04</span><span class="l">National Award Winning Projects</span></div>
+      <div class="dim-stat reveal"><span class="n">50+</span><span class="l">Years of Combined Experience</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AWARDS ================= -->
+<section class="section-paper">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Sheet 02 — National Awards Winning Projects</span>
+      <h2>Recognised early, and often.</h2>
+      <p>Multiple National Award-winning projects for prestigious organisations like INSDAG, IIT Bombay &amp; IIT Kharagpur — exposure that came early in our journey, and only sharpened the work since.</p>
+    </div>
+    <div class="sheet-row reveal">
+      <a class="award-sheet" href="#"><span class="yr">2018</span><h4>Encode Steel</h4><span class="go">View project →</span></a>
+      <a class="award-sheet" href="#"><span class="yr">2019</span><h4>INSDAG</h4><span class="go">View project →</span></a>
+      <a class="award-sheet" href="#"><span class="yr">2020</span><h4>Bridge Builder</h4><span class="go">View project →</span></a>
+      <a class="award-sheet" href="#"><span class="yr">2021</span><h4>INSDAG</h4><span class="go">View project →</span></a>
+      <a class="award-sheet" href="#"><span class="yr">2022</span><h4>INSDAG — Archery</h4><span class="go">View project →</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer" id="footer-include"></footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" data-close-modal aria-label="Close">&times;</button>
+    <h3>Tell us about your project</h3>
+    <p class="sub">Fill this in and we'll get back to you shortly.</p>
+    <form id="enquiryForm">
+      <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" required></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required></div>
+      <div class="field"><label for="f-phone">Phone Number</label><input id="f-phone" name="phone" type="tel" required></div>
+      <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message"></textarea></div>
+      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Submit</button>
+      <p class="form-msg" id="formMsg">Thanks for showing your interest — we'll contact you soon.</p>
+    </form>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
