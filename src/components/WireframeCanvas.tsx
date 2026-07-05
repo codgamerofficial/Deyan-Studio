@@ -247,7 +247,7 @@ export default function WireframeCanvas() {
       });
 
       // Draw Grid Base (ground blueprint layer)
-      ctx.strokeStyle = 'rgba(232, 163, 61, 0.04)';
+      ctx.strokeStyle = 'rgba(212, 175, 55, 0.04)';
       ctx.lineWidth = 1;
       const gridCells = 8;
       const gridSpacing = 30;
@@ -295,14 +295,14 @@ export default function WireframeCanvas() {
         const opacity = Math.max(0.05, 0.6 - (avgZ + 150) / 300);
 
         if (edge.type === 'concrete') {
-          ctx.strokeStyle = `rgba(177, 73, 46, ${opacity * 0.9})`; // Accent 2 (Rebar Rust)
+          ctx.strokeStyle = `rgba(160, 82, 45, ${opacity * 0.9})`; // Accent 2 (Sienna Rust)
           ctx.lineWidth = 2;
         } else if (edge.type === 'cable') {
-          ctx.strokeStyle = `rgba(232, 163, 61, ${opacity * 0.35})`; // Accent 1 (Safety Amber)
+          ctx.strokeStyle = `rgba(212, 175, 55, ${opacity * 0.35})`; // Accent 1 (Gilded Gold)
           ctx.lineWidth = 0.5;
           ctx.setLineDash([2, 4]); // Dashed line for layout design
         } else {
-          ctx.strokeStyle = `rgba(232, 163, 61, ${opacity * 0.8})`; // Accent 1 (Safety Amber)
+          ctx.strokeStyle = `rgba(212, 175, 55, ${opacity * 0.8})`; // Accent 1 (Gilded Gold)
           ctx.lineWidth = 1.2;
           ctx.setLineDash([]);
         }
@@ -317,14 +317,14 @@ export default function WireframeCanvas() {
       // Draw Nodes (Joints / pins)
       projected.forEach((p) => {
         const opacity = Math.max(0.1, 0.8 - (p.z + 150) / 300);
-        ctx.fillStyle = `rgba(232, 163, 61, ${opacity})`;
+        ctx.fillStyle = `rgba(212, 175, 55, ${opacity})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
         ctx.fill();
         
         // Add a slight structural halo rings around nodes closer to the screen
         if (p.z < -40) {
-          ctx.strokeStyle = `rgba(232, 163, 61, ${opacity * 0.3})`;
+          ctx.strokeStyle = `rgba(212, 175, 55, ${opacity * 0.3})`;
           ctx.beginPath();
           ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
           ctx.stroke();
@@ -332,7 +332,7 @@ export default function WireframeCanvas() {
       });
 
       // Overlay CAD coordinate markers
-      ctx.fillStyle = 'rgba(232, 163, 61, 0.3)';
+      ctx.fillStyle = 'rgba(212, 175, 55, 0.3)';
       ctx.font = '10px Courier New';
       ctx.fillText(`CAM_ANGLE_Y: ${Math.round(angleY * (180/Math.PI)) % 360}°`, 20, height - 40);
       ctx.fillText(`CAM_ANGLE_X: ${Math.round(angleX * (180/Math.PI))}°`, 20, height - 25);

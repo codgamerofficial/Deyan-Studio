@@ -65,11 +65,11 @@ export default function CustomCursor() {
           y: cursorYSpring,
           translateX: '-50%',
           translateY: '-50%',
-          border: '1.5px solid rgba(232, 163, 61, 0.6)',
-          background: hovered ? 'rgba(232, 163, 61, 0.15)' : 'rgba(232, 163, 61, 0.03)',
+          border: '1.5px solid rgba(212, 175, 55, 0.6)',
+          background: hovered ? 'rgba(212, 175, 55, 0.15)' : 'rgba(212, 175, 55, 0.03)',
           boxShadow: hovered 
-            ? '0 0 25px rgba(232, 163, 61, 0.5), inset 0 0 10px rgba(232, 163, 61, 0.3)' 
-            : '0 0 12px rgba(232, 163, 61, 0.2)',
+            ? '0 0 25px rgba(212, 175, 55, 0.5), inset 0 0 10px rgba(212, 175, 55, 0.3)' 
+            : '0 0 12px rgba(212, 175, 55, 0.2)',
           width: hovered ? 56 : 32,
           height: hovered ? 56 : 32,
         }}
@@ -80,7 +80,7 @@ export default function CustomCursor() {
       />
       {/* Central focus point */}
       <motion.div
-        className="fixed top-0 left-0 w-2 h-2 bg-accent-cyan rounded-full pointer-events-none z-50 shadow-[0_0_10px_#E8A33D]"
+        className="fixed top-0 left-0 w-2 h-2 bg-accent-cyan rounded-full pointer-events-none z-50 shadow-[0_0_10px_#D4AF37]"
         style={{
           x: cursorX,
           y: cursorY,

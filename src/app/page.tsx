@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { ArrowRight, Cpu, Layers, HardHat, Award } from 'lucide-react';
+import { motion } from 'framer-motion';
 import WireframeCanvas from '@/components/WireframeCanvas';
 import InteractiveMap from '@/components/InteractiveMap';
 import StatsCounter from '@/components/StatsCounter';
@@ -22,103 +23,136 @@ export default function Home() {
   ];
 
   return (
-    <div className="relative w-full">
-      {/* 1. HERO SECTION (Working Blueprint Navy / Slate) */}
-      <section className="relative bg-gradient-to-b from-primary to-background text-foreground pt-12 pb-16 px-6 md:px-12 overflow-hidden border-b border-secondary transition-colors duration-300">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
+    <div className="relative w-full overflow-hidden">
+      {/* Background blueprint grid overlay */}
+      <div className="absolute inset-0 blueprint-grid opacity-[0.03] pointer-events-none" />
+
+      {/* 1. HERO SECTION (Luxury Editorial Split) */}
+      <section className="relative min-h-[90vh] flex items-center justify-center pt-16 pb-24 px-6 md:px-12 border-b border-secondary">
+        <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
           
-          {/* Left Hero Column */}
-          <div className="lg:col-span-3 space-y-6 relative z-10">
-            <span className="eyebrow">Sheet 01 — Introduction</span>
-            <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-none text-foreground uppercase">
-              Imagination. Design. <span className="text-accent-cyan">Excellence.</span>
-            </h1>
-            <p className="max-w-2xl text-sm sm:text-base text-foreground/80 font-light leading-relaxed">
-              Deyan Studio is a consortium offering full-fledged Structural &amp; Architectural Consultancy, Construction, Interior Design &amp; Project Management — built on sustainable, innovation-led standards for Residential, Commercial &amp; Industrial clients across India.
-            </p>
-            <div className="flex flex-wrap gap-4 pt-4">
+          {/* Left Column: Typography (7/12) */}
+          <div className="lg:col-span-7 space-y-8 relative z-10">
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: 'easeOut' }}
+              className="space-y-4"
+            >
+              <span className="eyebrow">Sheet 01 — Introduction</span>
+              <h1 className="text-5xl sm:text-7xl font-light tracking-tight leading-[1.05] text-foreground uppercase">
+                Spaces carved <br />
+                with <span className="font-serif-luxury italic text-accent-cyan lowcase normal-case">precision.</span>
+              </h1>
+            </motion.div>
+
+            <motion.p
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
+              className="max-w-xl text-sm sm:text-base text-foreground/70 font-light leading-relaxed"
+            >
+              Deyan Studio is a high-end design consortium offering full-fledged Interior Architecture, Structural &amp; Architectural Consultancy, and Project Management — building spaces that stand the test of time across India.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.3, ease: 'easeOut' }}
+              className="flex flex-wrap gap-4 pt-2"
+            >
               <a
                 href="#"
                 onClick={(e) => {
                   e.preventDefault();
                   alert('Opening Corporate Profile PDF (Mock Link)');
                 }}
-                className="px-6 py-3 text-xs font-semibold uppercase tracking-widest bg-accent-cyan text-black hover:bg-foreground hover:text-background transition-all duration-300 rounded font-mono"
+                className="px-8 py-4 text-xs font-mono uppercase tracking-widest bg-accent-cyan text-black hover:bg-foreground hover:text-background transition-all duration-400 rounded-none shadow-sm"
               >
                 Corporate Profile ↓
               </a>
               <Link
                 href="/contact"
-                className="px-6 py-3 text-xs font-semibold uppercase tracking-widest border border-secondary bg-primary/20 hover:border-foreground transition-all duration-300 rounded font-mono"
+                className="px-8 py-4 text-xs font-mono uppercase tracking-widest border border-secondary hover:border-foreground transition-all duration-400 rounded-none"
               >
                 Enquire Now
               </Link>
-            </div>
+            </motion.div>
           </div>
 
-          {/* Right Hero Column: The LIVING Blueprint Sheet */}
-          <div className="lg:col-span-2 relative z-10 w-full max-w-sm mx-auto aspect-[4/5] border border-white/20 bg-gradient-to-br from-[#0E1C33] to-[#234069] p-4 flex flex-col justify-between overflow-hidden rounded shadow-2xl">
-            {/* Ticks and grids */}
-            <div className="absolute inset-0 blueprint-grid-fine opacity-20 pointer-events-none" />
-            <span className="absolute top-3 left-3 w-4 h-4 border-t border-l border-accent-cyan" />
-            <span className="absolute bottom-3 right-3 w-4 h-4 border-b border-r border-accent-cyan" />
+          {/* Right Column: Dynamic CAD Blueprint Plate (5/12) */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, delay: 0.1, ease: 'easeOut' }}
+            className="lg:col-span-5 relative z-10 w-full max-w-md mx-auto aspect-[4/5] border border-secondary bg-[#0C121E] p-5 flex flex-col justify-between overflow-hidden rounded-none shadow-xl"
+          >
+            {/* Fine grids and viewport frames */}
+            <div className="absolute inset-0 blueprint-grid-fine opacity-10 pointer-events-none" />
+            <span className="absolute top-4 left-4 w-3 h-3 border-t border-l border-accent-cyan/60" />
+            <span className="absolute bottom-4 right-4 w-3 h-3 border-b border-r border-accent-cyan/60" />
 
-            <div className="flex justify-between items-center text-[9px] font-mono text-accent-cyan uppercase tracking-wider">
-              <span>Fig. 01 / Live Elevation</span>
-              <span>Ref: DS-2026-X</span>
+            <div className="flex justify-between items-center text-[8px] font-mono text-accent-cyan/50 uppercase tracking-widest">
+              <span>Fig. 01 // Interactive Viewport</span>
+              <span>ds_v6.0</span>
             </div>
 
-            {/* Rotating 3D wireframe directly inside the CAD box */}
-            <div className="grow w-full flex items-center justify-center relative my-2 min-h-[220px]">
+            {/* Interactive wireframe engine inside CAD viewport */}
+            <div className="grow w-full flex items-center justify-center relative my-4 min-h-[260px]">
               <WireframeCanvas />
             </div>
 
-            <div className="flex justify-between items-center text-[9px] font-mono text-white/55">
-              <span>Deyan Studio © 2019—</span>
-              <span>Scale 1:50</span>
+            <div className="flex justify-between items-center text-[8px] font-mono text-white/35">
+              <span>DEYAN STUDIO // STRUCTURAL CAD</span>
+              <span>SCALE: NTS</span>
             </div>
-          </div>
+          </motion.div>
         </div>
+      </section>
 
-        {/* Dimension strip stat row under hero */}
-        <div className="max-w-7xl mx-auto mt-16 pt-8 border-t border-white/14">
+      {/* Dim-line stat row under hero */}
+      <section className="border-b border-secondary py-8 px-6 md:px-12 bg-primary/20">
+        <div className="max-w-7xl mx-auto">
           <StatsCounter />
         </div>
       </section>
 
-      {/* 2. ABOUT STRIP (Sheet 02 - Who We Are) */}
-      <section className="section-paper py-20 px-6 md:px-12 border-b border-paper-line">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+      {/* 2. ABOUT EDITORIAL (Sheet 02 - Who We Are) */}
+      <section className="py-24 px-6 md:px-12 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
           
-          <div className="space-y-6">
+          <div className="lg:col-span-7 space-y-6">
             <span className="eyebrow">Sheet 02 — Who We Are</span>
-            <h2 className="text-3xl font-extrabold tracking-tight text-foreground uppercase">
-              Since 2019, engineering for the long span.
+            <h2 className="text-4xl sm:text-5xl font-light text-foreground uppercase leading-none">
+              Since 2019, engineering for the <br />
+              <span className="font-serif-luxury italic text-accent-cyan normal-case">long span.</span>
             </h2>
-            <p className="text-xs text-steel leading-relaxed font-light">
-              Deyan Studio is backed by working professionals, industrial experts and veteran academicians, operating with parallel expertise in both RCC &amp; Steel Design. We're known for economic, aggressive design practice — and for handing projects over on standards our clients can build a life on.
+            <p className="text-sm text-foreground/75 leading-relaxed font-light max-w-2xl">
+              Backed by veteran academicians, industrial experts, and versatile designers, Deyan Studio bridges the gap between raw structural integrity and bespoke luxury interior spaces. We are known for our aggressive, optimized structural engineering and our curated interior design layouts.
             </p>
-            <p className="text-xs text-steel leading-relaxed font-light">
-              We've completed multiple National Award-winning projects for organisations including INSDAG, IIT Bombay &amp; IIT Kharagpur, and we're building toward becoming India's leading structural consultancy.
+            <p className="text-sm text-foreground/75 leading-relaxed font-light max-w-2xl">
+              From our offices in West Bengal and Odisha, we coordinate projects across residential, commercial, and heavy industrial domains with sustainable, innovation-led standards.
             </p>
-            <Link
-              href="/about"
-              className="inline-flex items-center gap-2 px-6 py-3.5 text-xs uppercase tracking-widest bg-accent-cyan text-black hover:bg-foreground hover:text-background transition-all duration-300 rounded font-semibold"
-            >
-              Learn More
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <div className="pt-4">
+              <Link
+                href="/about"
+                className="group inline-flex items-center gap-3 px-8 py-4 text-xs font-mono uppercase tracking-widest bg-foreground text-background hover:bg-accent-cyan hover:text-black transition-all duration-300"
+              >
+                Our History
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
           </div>
 
-          <div className="space-y-6">
-            <span className="eyebrow">What Makes Us Standout</span>
+          <div className="lg:col-span-5 bg-primary border border-secondary p-8 space-y-8">
+            <span className="eyebrow">Standout Credentials</span>
             <ul className="space-y-6">
               {credentials.map((cred, idx) => (
                 <li key={idx} className="flex gap-4 items-start text-xs">
-                  <span className="font-mono text-accent-blue font-bold text-sm pt-0.5">{cred.num}</span>
+                  <span className="font-mono text-accent-cyan font-bold text-sm pt-0.5">{cred.num}.</span>
                   <div className="space-y-1">
-                    <h4 className="font-bold text-foreground uppercase">{cred.title}</h4>
-                    <p className="text-steel font-light leading-relaxed">{cred.desc}</p>
+                    <h4 className="font-bold text-foreground uppercase tracking-wide">{cred.title}</h4>
+                    <p className="text-foreground/70 font-light leading-relaxed">{cred.desc}</p>
                   </div>
                 </li>
               ))}
@@ -127,69 +161,77 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. CORE SERVICES DISCIPLINES */}
-      <section className="py-20 px-6 md:px-12 max-w-7xl mx-auto space-y-12">
-        <div className="space-y-2">
-          <span className="eyebrow">Sheet 03 — Our Expertise</span>
-          <h2 className="text-2xl md:text-4xl font-extrabold uppercase tracking-tight text-foreground">Our Services</h2>
-          <p className="max-w-2xl text-xs text-steel font-light leading-relaxed">
-            Design, detailing and supervision across residential, commercial and industrial work — pick a discipline, or let us scope the whole build.
-          </p>
-        </div>
+      {/* 3. CORE SERVICES (Gensler-Style List) */}
+      <section className="py-24 px-6 md:px-12 border-t border-secondary bg-primary/20">
+        <div className="max-w-7xl mx-auto space-y-16">
+          <div className="space-y-2">
+            <span className="eyebrow">Sheet 03 — Our Expertise</span>
+            <h2 className="text-4xl sm:text-5xl font-light text-foreground uppercase">Our Design Disciplines</h2>
+            <p className="max-w-xl text-sm text-foreground/60 font-light leading-relaxed">
+              curated architectural planning, structural detailing, R&amp;D innovations, and high-end interior solutions under one studio.
+            </p>
+          </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0.5 bg-paper-line border border-paper-line">
-          {serviceCards.map((card, idx) => (
-            <Link
-              key={idx}
-              href={card.href}
-              className="bg-background border border-secondary p-6 hover:bg-primary transition-colors duration-300 min-h-[200px] flex flex-col justify-between space-y-4"
-            >
-              <div className="space-y-3">
-                <span className="text-[10px] font-mono text-accent-blue block uppercase">{card.no}</span>
-                <h3 className="text-sm font-bold uppercase tracking-tight text-foreground">{card.title}</h3>
-                <p className="text-xs text-steel font-light leading-relaxed">{card.desc}</p>
-              </div>
-              <div className="inline-flex items-center gap-1.5 text-[9px] font-mono text-accent-cyan uppercase tracking-wider font-bold">
-                Details →
-              </div>
-            </Link>
-          ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {serviceCards.map((card, idx) => (
+              <Link
+                key={idx}
+                href={card.href}
+                className="bg-background border border-secondary p-8 hover:border-accent-cyan transition-all duration-300 min-h-[220px] flex flex-col justify-between group"
+              >
+                <div className="space-y-4">
+                  <span className="text-[10px] font-mono text-accent-cyan block uppercase">{card.no}</span>
+                  <h3 className="text-lg font-bold uppercase tracking-tight text-foreground group-hover:text-accent-cyan transition-colors">
+                    {card.title}
+                  </h3>
+                  <p className="text-xs text-foreground/60 font-light leading-relaxed">{card.desc}</p>
+                </div>
+                <div className="inline-flex items-center gap-1.5 text-[9px] font-mono text-accent-cyan uppercase tracking-wider font-bold pt-4 group-hover:underline">
+                  Specifications →
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 4. FOUNDER QUOTE STAMP */}
-      <section className="bg-primary text-foreground py-16 px-6 md:px-12 border-y border-secondary transition-colors duration-300">
-        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center gap-8 text-center sm:text-left">
-          <div className="stamp border-accent-cyan text-accent-cyan">
+      {/* 4. FOUNDER STAMP TIMELINE */}
+      <section className="border-t border-secondary py-20 px-6 md:px-12 bg-background">
+        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center gap-10 text-center sm:text-left">
+          <div className="stamp border-accent-cyan text-accent-cyan flex-shrink-0">
             FOUNDER<br />APPROVED
           </div>
-          <div className="space-y-3 flex-grow">
-            <blockquote className="text-xl font-bold font-display italic leading-relaxed text-foreground">
-              &ldquo;We are proud to craft the best possible solution for every client — and now they are part of our <span className="text-accent-cyan">One Billion Family.</span>&rdquo;
+          <div className="space-y-4">
+            <blockquote className="text-2xl md:text-3xl font-light font-serif-luxury italic leading-relaxed text-foreground">
+              &ldquo;We shape spaces that echo structural longevity, and drape them in interior details that speak of luxury.&rdquo;
             </blockquote>
-            <cite className="text-xs text-foreground/60 font-mono block">— Debarshi Sahoo, Founder, Deyan Studio</cite>
+            <cite className="text-xs text-foreground/50 font-mono block uppercase tracking-widest">
+              — Debarshi Sahoo, Founder, Deyan Studio
+            </cite>
           </div>
         </div>
       </section>
 
-      {/* 5. INTERACTIVE NATIONAL FOOTPRINT MAP */}
-      <section className="py-20 px-6 md:px-12 max-w-7xl mx-auto">
-        <InteractiveMap />
+      {/* 5. INTERACTIVE GEOLOCATION MAP */}
+      <section className="py-24 border-t border-secondary bg-primary/10">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <InteractiveMap />
+        </div>
       </section>
 
       {/* 6. FEATURED BLUEPRINT CASE STUDIES */}
-      <section className="py-20 px-6 md:px-12 max-w-7xl mx-auto space-y-16">
+      <section className="py-24 px-6 md:px-12 max-w-7xl mx-auto space-y-16">
         <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
           <div className="space-y-2">
             <span className="eyebrow">Featured Work</span>
-            <h2 className="text-2xl md:text-4xl font-extrabold uppercase tracking-tight text-foreground">Engineering Case Studies</h2>
+            <h2 className="text-4xl sm:text-5xl font-light text-foreground uppercase">Case Studies</h2>
           </div>
           <Link
             href="/projects"
-            className="group inline-flex items-center gap-2 text-xs uppercase tracking-widest border border-secondary hover:border-accent-cyan px-6 py-3 rounded bg-background text-foreground transition-all duration-300"
+            className="group inline-flex items-center gap-3 text-xs font-mono uppercase tracking-widest border border-secondary hover:border-foreground px-8 py-4 rounded bg-background text-foreground transition-all duration-300"
           >
-            View All Projects
-            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+            All Blueprints
+            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
 
@@ -198,16 +240,16 @@ export default function Home() {
             <div key={project.id} className="bg-background border border-secondary rounded overflow-hidden flex flex-col justify-between group hover:border-accent-cyan transition-all duration-500">
               <div className="p-8 space-y-6">
                 <div className="flex items-center justify-between">
-                  <span className="px-2 py-0.5 rounded text-[9px] uppercase tracking-wider bg-primary text-foreground border border-secondary font-mono font-semibold">
+                  <span className="px-2.5 py-0.5 rounded text-[9px] uppercase tracking-wider bg-primary text-foreground border border-secondary font-mono font-semibold">
                     {project.sector}
                   </span>
-                  <span className="text-xs text-steel font-mono">{project.year}</span>
+                  <span className="text-xs text-foreground/45 font-mono">{project.year}</span>
                 </div>
                 
-                <h3 className="text-xl font-bold tracking-tight text-foreground group-hover:text-accent-cyan transition-colors">
+                <h3 className="text-2xl font-light text-foreground uppercase tracking-tight group-hover:text-accent-cyan transition-colors">
                   {project.title}
                 </h3>
-                <p className="text-xs text-steel font-mono -mt-2">{project.location}</p>
+                <p className="text-xs text-steel font-mono -mt-3">{project.location}</p>
                 <p className="text-xs text-steel font-light leading-relaxed">
                   {project.description}
                 </p>
@@ -222,8 +264,8 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="bg-primary/30 border-t border-secondary p-6 flex justify-between items-center group-hover:bg-accent-cyan/5 transition-colors">
-                <span className="text-xs text-steel group-hover:text-foreground transition-colors font-light">Explore blueprints & details</span>
+              <div className="bg-primary/20 border-t border-secondary p-6 flex justify-between items-center group-hover:bg-accent-cyan/5 transition-colors">
+                <span className="text-xs text-steel font-light">Inspect structural drawings</span>
                 <Link
                   href={`/projects/${project.id}`}
                   className="w-10 h-10 rounded bg-background group-hover:bg-accent-cyan group-hover:text-primary flex items-center justify-center transition-all duration-500 border border-secondary"

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { CheckCircle2, FileSpreadsheet, Send, MessageSquare } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 interface Testimonial {
   quote: string;
@@ -21,12 +22,12 @@ export default function ServicesPage() {
     {
       sheet: 'S-01',
       title: 'Master Planning & Landscaping',
-      desc: 'Master plans for townships or regions, addressing land use, transportation, housing, infrastructure and environmental sustainability.'
+      desc: 'Master plans for townships or regions, addressing land use, transportation, housing, infrastructure, and environmental sustainability.'
     },
     {
       sheet: 'S-02',
       title: 'Architectural Planning',
-      desc: 'Plans developed against building codes, safety and functionality — without compromising aesthetics.'
+      desc: 'Plans developed against building codes, safety, and functionality — without compromising aesthetics.'
     },
     {
       sheet: 'S-03',
@@ -36,17 +37,17 @@ export default function ServicesPage() {
     {
       sheet: 'S-04',
       title: 'Exterior Design & 3D Elevation',
-      desc: 'Exteriors designed around landscape, adjacent buildings, climate and lifestyle for a harmonious fit.'
+      desc: 'Exteriors designed around landscape, adjacent buildings, climate, and lifestyle for a harmonious fit.'
     },
     {
       sheet: 'S-05',
       title: 'R&D Projects',
-      desc: 'New ideas and concepts widening our scope into Bridge & Railway Engineering, Water Resource Engineering & Geotech Engineering.'
+      desc: 'New ideas and concepts widening our scope into Bridge & Railway Engineering, Water Resource Engineering, and Geotechnical Engineering.'
     },
     {
       sheet: 'S-06',
       title: 'Interior Design',
-      desc: 'Technical and creative skill combined to create comfortable, functional, visually appealing space.'
+      desc: 'Technical and creative skill combined to create comfortable, functional, and visually appealing spaces.'
     },
     {
       sheet: 'S-07',
@@ -56,7 +57,7 @@ export default function ServicesPage() {
     {
       sheet: 'S-08',
       title: 'Project Management Services',
-      desc: 'The expertise, resources, strategic plan and support to see projects through to completion.'
+      desc: 'The expertise, resources, strategic plan, and support to see projects through to completion.'
     }
   ];
 
@@ -115,180 +116,192 @@ export default function ServicesPage() {
   };
 
   return (
-    <div className="relative w-full max-w-7xl mx-auto px-6 md:px-12 py-12 space-y-24">
+    <div className="relative w-full overflow-hidden">
       {/* Background blueprint grid */}
-      <div className="absolute inset-0 blueprint-grid opacity-10 pointer-events-none" />
+      <div className="absolute inset-0 blueprint-grid opacity-[0.03] pointer-events-none" />
 
-      {/* Header / Page Hero */}
-      <div className="space-y-6 pt-8 relative z-10">
-        <span className="text-[10px] tracking-[0.3em] text-accent-cyan uppercase font-semibold">Home / Services</span>
-        <h1 className="text-4xl md:text-6xl font-extrabold uppercase tracking-tight text-foreground">
-          Structural &amp; Architectural Consultancy, end to end.
-        </h1>
-        <p className="max-w-3xl text-sm md:text-base text-steel font-light leading-relaxed">
-          Design, detailing and supervision for Residential, Commercial &amp; Industrial spaces — hassle-free building consultancy, construction, interior fixtures, repair, maintenance and management, built on sustainable, innovation-led standards.
-        </p>
-      </div>
-
-      {/* 8 Disciplines Grid */}
-      <section className="space-y-12 relative z-10">
-        <div className="space-y-2">
-          <span className="eyebrow">Sheet 01 — Our Expertise On</span>
-          <h2 className="text-2xl md:text-4xl font-extrabold uppercase tracking-tight text-foreground">Eight disciplines, one team.</h2>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0.5 bg-paper-line border border-paper-line">
-          {disciplines.map((item, idx) => (
-            <button
-              key={idx}
-              onClick={() => setActiveTab(idx)}
-              className={`p-6 text-left flex flex-col justify-between min-h-[220px] transition-all duration-300 ${
-                activeTab === idx
-                  ? 'bg-foreground text-background border-l-2 border-accent-cyan'
-                  : 'bg-primary/50 text-foreground hover:bg-primary border border-secondary'
-              }`}
-            >
-              <div className="space-y-3">
-                <span className={`text-[10px] font-mono block ${activeTab === idx ? 'text-accent-cyan' : 'text-accent-blue'}`}>
-                  {item.sheet}
-                </span>
-                <h3 className="text-sm font-bold uppercase tracking-tight">{item.title}</h3>
-                <p className={`text-xs font-light leading-relaxed ${activeTab === idx ? 'text-background/70' : 'text-steel'}`}>
-                  {item.desc}
-                </p>
-              </div>
-              
-              {activeTab === idx && (
-                <span className="text-[9px] font-mono text-accent-cyan uppercase tracking-wider block mt-4">
-                  Selected Discipline
-                </span>
-              )}
-            </button>
-          ))}
+      {/* Hero Header */}
+      <section className="pt-20 pb-16 px-6 md:px-12 max-w-7xl mx-auto border-b border-secondary/50">
+        <div className="space-y-6 max-w-4xl">
+          <span className="eyebrow">Sheet 03 — Capabilities Index</span>
+          <h1 className="text-4xl md:text-7xl font-light uppercase tracking-tight text-foreground">
+            Strategic design, <br />
+            from <span className="font-serif-luxury italic text-accent-cyan normal-case">blueprint</span> to completion.
+          </h1>
+          <p className="text-sm md:text-base text-foreground/75 font-light leading-relaxed max-w-2xl">
+            Design, detailing, and supervision coordinates for Residential, Commercial &amp; Industrial properties. We deliver end-to-end architectural plans, structural engineering models, and bespoke interior spaces.
+          </p>
         </div>
       </section>
 
-      {/* Detail Inquire Split */}
-      <section className="grid grid-cols-1 lg:grid-cols-5 gap-12 relative z-10 items-start">
-        {/* Left: Active Discipline Detail (3/5 cols) */}
-        <div className="lg:col-span-3 space-y-6">
-          <span className="eyebrow">Discipline Specifications</span>
-          <h2 className="text-2xl font-bold uppercase text-foreground">
-            {disciplines[activeTab].title}
-          </h2>
-          <p className="text-sm text-steel leading-relaxed font-light">
-            Deyan Studio ensures all drafts and calculations for {disciplines[activeTab].title} comply fully with municipal building bye-laws and national safety parameters. We assign certified engineering project managers to oversee execution schedules on site.
-          </p>
-
-          <div className="space-y-3 pt-4">
-            <h4 className="text-xs uppercase tracking-widest text-accent-blue font-bold">Standard Review Process</h4>
-            <ul className="space-y-2 text-xs text-steel font-light">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-accent-cyan shrink-0" />
-                Initial site soil logs evaluation & conceptual drafting.
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-accent-cyan shrink-0" />
-                3D modeling elevation synchronizations in BIM.
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-accent-cyan shrink-0" />
-                Ductile detailing audits matching seismic load calculations.
-              </li>
-            </ul>
+      {/* 8 Disciplines Layout Split */}
+      <section className="py-20 px-6 md:px-12 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 relative z-10">
+        
+        {/* Left List of Disciplines (5/12) */}
+        <div className="lg:col-span-5 space-y-4">
+          <span className="eyebrow">Disciplines Directory</span>
+          <div className="space-y-2">
+            {disciplines.map((item, idx) => (
+              <button
+                key={idx}
+                onClick={() => setActiveTab(idx)}
+                className={`w-full text-left p-4 transition-all duration-300 border flex justify-between items-center ${
+                  activeTab === idx
+                    ? 'bg-foreground text-background border-accent-cyan'
+                    : 'bg-primary/20 text-foreground hover:bg-primary/40 border-secondary'
+                }`}
+              >
+                <div className="flex items-center gap-4">
+                  <span className={`text-[10px] font-mono ${activeTab === idx ? 'text-accent-cyan' : 'text-steel'}`}>
+                    {item.sheet}
+                  </span>
+                  <span className="text-xs font-bold uppercase tracking-tight">{item.title}</span>
+                </div>
+                <span className="text-xs font-mono">→</span>
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* Right: Inquire Form (2/5 cols) */}
-        <div className="lg:col-span-2 glass p-8 rounded-lg border border-secondary space-y-6">
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 text-accent-cyan">
-              <FileSpreadsheet className="w-5 h-5" />
-              <span className="text-xs uppercase tracking-widest font-bold font-mono">Scope Request</span>
+        {/* Right Detail Panel (7/12) */}
+        <div className="lg:col-span-7 space-y-8 bg-primary/20 border border-secondary p-8 rounded-none flex flex-col justify-between min-h-[420px]">
+          <div className="space-y-6">
+            <div className="flex justify-between items-center text-[9px] font-mono text-steel uppercase border-b border-secondary pb-4">
+              <span>Discipline Spec Sheet</span>
+              <span>INDEX: {disciplines[activeTab].sheet}</span>
             </div>
-            <h3 className="text-base font-bold uppercase text-foreground">Inquire about {disciplines[activeTab].title}</h3>
-            <p className="text-[11px] text-foreground/50 font-light leading-relaxed">
-              Submit your project layout parameters to our design consultants.
+
+            <h2 className="text-3xl font-light uppercase text-foreground">
+              {disciplines[activeTab].title}
+            </h2>
+            
+            <p className="text-xs text-foreground/75 leading-relaxed font-light">
+              {disciplines[activeTab].desc} We ensure all calculations conform to national code requirements and municipality regulations, delivering comprehensive structural analysis blueprints and 3D interior design mockups.
+            </p>
+
+            <div className="space-y-4 pt-4 border-t border-secondary">
+              <h4 className="text-[10px] uppercase tracking-widest text-accent-cyan font-mono font-bold">Standard Review Milestones</h4>
+              <ul className="space-y-3 text-xs text-foreground/70 font-light">
+                <li className="flex items-center gap-3">
+                  <CheckCircle2 className="w-4 h-4 text-accent-cyan shrink-0" />
+                  Conceptual layout drafts &amp; spatial orientation analysis.
+                </li>
+                <li className="flex items-center gap-3">
+                  <CheckCircle2 className="w-4 h-4 text-accent-cyan shrink-0" />
+                  BIM structural detailing &amp; material schedule modeling.
+                </li>
+                <li className="flex items-center gap-3">
+                  <CheckCircle2 className="w-4 h-4 text-accent-cyan shrink-0" />
+                  Final drawing approvals &amp; site execution supervisions.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="border-t border-secondary pt-6 flex justify-end">
+            <span className="text-[9px] font-mono text-accent-cyan uppercase tracking-widest font-bold">
+              STATUS: Active Core Discipline
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* Scope Request / Form (Luxury Split layout) */}
+      <section className="py-20 border-t border-secondary/50 px-6 md:px-12 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+          
+          <div className="lg:col-span-7 space-y-6">
+            <span className="eyebrow">Interactive Consultation</span>
+            <h2 className="text-3xl md:text-5xl font-light uppercase tracking-tight text-foreground">
+              Request a design <br />
+              scope <span className="font-serif-luxury italic text-accent-cyan normal-case">consultation.</span>
+            </h2>
+            <p className="text-xs text-foreground/70 leading-relaxed font-light max-w-xl">
+              Provide your details, structural parameters, or interior spacing guidelines. Our engineering consultants will analyze the criteria to compile a project layout draft.
             </p>
           </div>
 
-          <form onSubmit={handleLeadSubmit} className="space-y-4">
+          <div className="lg:col-span-5 bg-[#0C121E] border border-secondary p-8 rounded-none text-white space-y-6">
             <div className="space-y-1">
-              <label className="text-[10px] font-mono uppercase tracking-wider text-foreground/50 block">Name</label>
-              <input
-                type="text"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="e.g. Saiket Paul"
-                className="w-full bg-background border border-secondary rounded px-3 py-2 text-xs text-foreground placeholder-foreground/20 focus:outline-none focus:border-accent-cyan"
-              />
+              <span className="text-[9px] font-mono uppercase tracking-widest text-accent-cyan block font-bold">Inquiry CRM Portal</span>
+              <h3 className="text-base font-bold uppercase">Discipline: {disciplines[activeTab].title}</h3>
             </div>
 
-            <div className="space-y-1">
-              <label className="text-[10px] font-mono uppercase tracking-wider text-foreground/50 block">Email</label>
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="e.g. saiket@gmail.com"
-                className="w-full bg-background border border-secondary rounded px-3 py-2 text-xs text-foreground placeholder-foreground/20 focus:outline-none focus:border-accent-cyan"
-              />
-            </div>
-
-            <div className="space-y-1">
-              <label className="text-[10px] font-mono uppercase tracking-wider text-foreground/50 block">Message Details</label>
-              <textarea
-                rows={3}
-                value={desc}
-                onChange={(e) => setDesc(e.target.value)}
-                placeholder="Describe size, location and required timelines..."
-                className="w-full bg-background border border-secondary rounded px-3 py-2 text-xs text-foreground placeholder-foreground/20 focus:outline-none focus:border-accent-cyan resize-none"
-              />
-            </div>
-
-            {success && (
-              <div className="p-3 bg-accent-cyan/15 border border-accent-cyan/20 text-accent-cyan text-[11px] rounded text-center font-mono">
-                Scope inquiry successfully registered in CRM database!
+            <form onSubmit={handleLeadSubmit} className="space-y-4">
+              <div className="space-y-1">
+                <label className="text-[9px] font-mono uppercase tracking-wider text-white/40 block">Name</label>
+                <input
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="e.g. Saiket Paul"
+                  className="w-full bg-black/40 border border-white/10 rounded-none px-3 py-2 text-xs text-white placeholder-white/10 focus:outline-none focus:border-accent-cyan"
+                />
               </div>
-            )}
 
-            <button
-              type="submit"
-              className="w-full py-2.5 bg-accent-cyan text-black hover:bg-foreground hover:text-background transition-colors rounded text-xs uppercase tracking-widest font-bold shadow-[0_0_10px_rgba(232,163,61,0.2)]"
-            >
-              Submit Enquiry
-            </button>
-          </form>
+              <div className="space-y-1">
+                <label className="text-[9px] font-mono uppercase tracking-wider text-white/40 block">Email</label>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="e.g. saiket@gmail.com"
+                  className="w-full bg-black/40 border border-white/10 rounded-none px-3 py-2 text-xs text-white placeholder-white/10 focus:outline-none focus:border-accent-cyan"
+                />
+              </div>
+
+              <div className="space-y-1">
+                <label className="text-[9px] font-mono uppercase tracking-wider text-white/40 block">Project Parameters</label>
+                <textarea
+                  rows={3}
+                  value={desc}
+                  onChange={(e) => setDesc(e.target.value)}
+                  placeholder="e.g. 2,400 sq.ft residential plot, G+3 structure..."
+                  className="w-full bg-black/40 border border-white/10 rounded-none px-3 py-2 text-xs text-white placeholder-white/10 focus:outline-none focus:border-accent-cyan resize-none"
+                />
+              </div>
+
+              {success && (
+                <div className="p-3 bg-accent-cyan/15 border border-accent-cyan/20 text-accent-cyan text-[10px] font-mono text-center">
+                  Consultation request logged into CRM system!
+                </div>
+              )}
+
+              <button
+                type="submit"
+                className="w-full py-3 bg-accent-cyan text-black hover:bg-white hover:text-black transition-colors rounded-none text-xs uppercase tracking-widest font-bold font-mono"
+              >
+                Submit Consultation Request
+              </button>
+            </form>
+          </div>
+
         </div>
       </section>
 
-      {/* Testimonials Carousel Section */}
-      <section className="section-paper rounded-lg p-8 md:p-12 relative z-10 space-y-12 border border-secondary">
+      {/* Testimonials Review Block */}
+      <section className="py-20 px-6 md:px-12 max-w-7xl mx-auto border-t border-secondary/50 space-y-12">
         <div className="space-y-2">
-          <span className="eyebrow text-accent-blue">Sheet 02 — Client Testimonials</span>
-          <h2 className="text-2xl md:text-4xl font-extrabold uppercase tracking-tight text-foreground">
-            What clients say after the handover.
+          <span className="eyebrow">Fig. 07 / Client Reviews</span>
+          <h2 className="text-3xl md:text-5xl font-light uppercase tracking-tight text-foreground">
+            What Client Reviews Tell Us
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {testimonials.map((testi, idx) => (
-            <blockquote key={idx} className="bg-primary border border-secondary p-6 rounded flex flex-col justify-between space-y-4">
-              <p className="text-xs text-foreground font-light leading-relaxed italic">
+            <blockquote key={idx} className="bg-primary/20 border border-secondary p-8 rounded-none flex flex-col justify-between space-y-6 hover:border-accent-cyan transition-colors">
+              <p className="text-xs text-foreground/80 font-light leading-relaxed italic">
                 {testi.quote}
               </p>
-              <footer className="text-[10px] font-mono text-accent-blue border-t border-secondary pt-3 mt-2">
+              <footer className="text-[9px] font-mono text-accent-cyan border-t border-secondary pt-4 uppercase tracking-widest font-bold">
                 {testi.author}
               </footer>
             </blockquote>
           ))}
         </div>
-        
-        <p className="text-center text-xs font-mono text-steel pt-4">
-          + eleven more client testimonials on file — ask us for the full set.
-        </p>
       </section>
     </div>
   );
