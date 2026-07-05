@@ -55,19 +55,13 @@ export default function Navbar() {
   return (
     <nav className="fixed top-0 left-0 w-full z-45 bg-background/90 border-b border-secondary py-4 px-6 md:px-12 backdrop-blur-md transition-colors duration-300">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
-        {/* Brand Logo - Rotated DI Square */}
-        <Link href="/" className="group flex items-center gap-3">
-          <div className="w-[34px] h-[34px] border-[1.5px] border-accent-cyan grid place-items-center font-mono text-accent-cyan text-xs transform rotate-45 transition-transform duration-500 group-hover:rotate-[225deg]">
-            <span className="transform -rotate-45 font-bold">DI</span>
-          </div>
-          <div className="flex flex-col justify-start">
-            <span className="text-lg font-bold tracking-wider text-foreground transition-colors group-hover:text-accent-cyan">
-              Deyan
-            </span>
-            <span className="text-[9px] tracking-[0.12em] text-foreground/60 -mt-1 uppercase transition-colors">
-              Studio
-            </span>
-          </div>
+        {/* Brand Logo - Rotated DI Square replaced with Actual Logo */}
+        <Link href="/" className="group flex items-center bg-white px-4 py-1.5 rounded-full border border-secondary shadow-sm hover:border-accent-cyan transition-all duration-300">
+          <img 
+            src="/logo.png" 
+            alt="Deyan Studio Logo" 
+            className="h-10 w-auto object-contain -my-2 select-none"
+          />
         </Link>
 
         {/* Desktop Nav Links */}

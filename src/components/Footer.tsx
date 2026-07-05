@@ -13,14 +13,12 @@ export default function Footer() {
         
         {/* Brand Information */}
         <div className="space-y-4">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="w-[30px] h-[30px] border border-accent-cyan grid place-items-center font-mono text-accent-cyan text-[10px] transform rotate-45">
-              <span className="transform -rotate-45 font-bold">DI</span>
-            </div>
-            <div className="flex flex-col justify-start">
-              <span className="text-base font-bold tracking-wider text-foreground">Deyan</span>
-              <span className="text-[8px] tracking-[0.12em] text-foreground/60 -mt-1 uppercase">Studio</span>
-            </div>
+          <Link href="/" className="inline-flex items-center bg-white px-3 py-1 rounded-full border border-secondary shadow-sm hover:border-accent-cyan transition-all duration-300">
+            <img 
+              src="/logo.png" 
+              alt="Deyan Studio Logo" 
+              className="h-8 w-auto object-contain -my-1.5 select-none" 
+            />
           </Link>
           <p className="text-xs text-foreground/70 max-w-xs font-light leading-relaxed">
             Deyan Studio is an elite structural design, building architecture, PMC, and engineering research consultancy.
